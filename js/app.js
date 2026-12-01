@@ -1,4 +1,10 @@
-import { EventStore, TsvParser, releaseFromFileName } from "./tsv.js";
+import {
+  EventStore,
+  TsvParser,
+  releaseFromFileName,
+  releaseProblem,
+  releaseRangeText,
+} from "./tsv.js";
 import {
   downloadName,
   indexReports,
@@ -10,7 +16,7 @@ import {
   reportFileName,
   reportsFor,
 } from "./reports.js";
-import { VERSION } from "./version.js";
+import { RELEASES, VERSION } from "./version.js";
 
 const FFLATE = "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js";
 const PAGE_SIZE = 50;
@@ -48,6 +54,7 @@ async function init() {
   $("suggest").href =
     `https://github.com/${state.schema.repo}/issues/new?template=improvement.yml`;
   $("version").textContent = "v" + VERSION;
+  $("release-range").textContent = releaseRangeText(RELEASES);
   $("version").href = `https://github.com/${state.schema.repo}/tree/v${VERSION}`;
   await loadBlocklist();
   updateBasket();
@@ -99,6 +106,8 @@ async function openFile(file) {
   $("load-error").hidden = true;
   $("drop").hidden = true;
   try {
+    const problem = releaseProblem(releaseFromFileName(file.name), RELEASES);
+    if (problem) throw new Error(problem);
     const events = await readExport(file);
     state.events = events;
     state.fileName = file.name.replace(/\.zip$/, "");
