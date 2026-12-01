@@ -1,6 +1,8 @@
 // Problem reports: building them, sending them to GitHub, and matching
 // the merged ones (blocklist.jsonl) against the data.
 
+import { VERSION } from "./version.js";
+
 const MAX_URL = 7000;
 
 export function makeRecord(schema, fields) {
@@ -19,6 +21,7 @@ export function makeRecord(schema, fields) {
   }
   if (fields.release) record.release = fields.release;
   if (fields.file) record.file = fields.file;
+  record.app_version = VERSION;
   return record;
 }
 

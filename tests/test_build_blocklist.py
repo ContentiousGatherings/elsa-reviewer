@@ -9,7 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import build_blocklist as bb  # noqa: E402
 
 GOOD = {"v": 1, "target": "event", "id": 70, "problem": "exclude",
-        "reason": "abroad", "comment": "Paris", "event_id": 70}
+        "reason": "abroad", "comment": "Paris", "event_id": 70,
+        "app_version": "0.1.0"}
 
 
 class CheckRecord(unittest.TestCase):
@@ -25,6 +26,7 @@ class CheckRecord(unittest.TestCase):
             ({**GOOD, "reason": "bored"}, "unknown reason"),
             ({**GOOD, "comment": "x" * 501}, "over 500"),
             ({**GOOD, "extra": 1}, "unknown fields"),
+            ({**GOOD, "app_version": 1}, "app_version must be text"),
             ({k: v for k, v in GOOD.items() if k != "id"}, "missing 'id'"),
             ([1], "not a JSON object"),
         ]

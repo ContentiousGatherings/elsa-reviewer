@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { EventStore, TsvParser, releaseFromFileName } from "../js/tsv.js";
+import {
+  EventStore,
+  TsvParser,
+  releaseFromFileName,
+  releaseProblem,
+  releaseRangeText,
+} from "../js/tsv.js";
 
 function parse(chunks) {
   const rows = [];
@@ -90,4 +96,19 @@ test("release tag from the file name", () => {
     "data-export-2026-11-11",
   );
   assert.equal(releaseFromFileName("other.tsv"), null);
+});
+
+test("only releases in the page's range are read", () => {
+  const upTo = { from: null, to: "data-export-2026-11-11" };
+  assert.equal(releaseProblem("data-export-2026-11-11", upTo), null);
+  assert.equal(releaseProblem("data-export-2026-11-07", upTo), null);
+  assert.match(
+    releaseProblem("data-export-2026-12-05", upTo),
+    /from data-export-2026-12-05.*up to data-export-2026-11-11/,
+  );
+  const onward = { from: "data-export-2026-12-05", to: null };
+  assert.match(releaseProblem("data-export-2026-11-11", onward), /or later/);
+  assert.equal(releaseProblem("data-export-2026-12-05", onward), null);
+  assert.equal(releaseProblem(null, onward), null);
+  assert.equal(releaseRangeText({ from: null, to: null }), "from any release");
 });

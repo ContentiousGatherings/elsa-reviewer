@@ -11,6 +11,7 @@ import {
   reportCount,
   reportFileName,
 } from "../js/reports.js";
+import { VERSION } from "../js/version.js";
 
 const schema = JSON.parse(
   readFileSync(new URL("../schema.json", import.meta.url), "utf8"),
@@ -45,11 +46,19 @@ test("records keep only what was given and trim the comment", () => {
     event_id: 70,
     release: "data-export-2026-11-11",
     file: "x.tsv",
+    app_version: VERSION,
   });
   assert.throws(
     () => makeRecord(schema, { target: "actor", id: 1, problem: "exclude" }),
     /not a problem/,
   );
+});
+
+test("the page version matches package.json", () => {
+  const pkg = JSON.parse(
+    readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  assert.equal(VERSION, pkg.version);
 });
 
 test("report file names are dated and random", () => {

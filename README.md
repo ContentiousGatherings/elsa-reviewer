@@ -72,3 +72,22 @@ python scripts/build_blocklist.py --check
 - **Pages:** Settings → Pages → Source: *GitHub Actions*.
 - **Branch protection on `main`:** require a pull request with one
   approval and the *Check reports* check, so every report is reviewed.
+
+## Versions
+
+The page has a version number (`version` in `package.json`, mirrored in
+`js/version.js`; a test keeps them equal). It is shown in the page footer
+and written as `app_version` into every report, so each report, and each
+line of `blocklist.jsonl`, says which version of the page made it.
+
+Each version also says which elsa export releases it reads (`RELEASES`
+in `js/version.js`). The start page shows the range, and a file from a
+release outside it is refused with a message naming both. When elsa
+changes the export format, set `to` in the old version to the last
+release in the old format, and `from` in the new version to the first
+release in the new format.
+
+To release: bump both, merge, and tag the merge commit `vX.Y.Z`. The site
+always runs the latest `main`. If an old version is needed again, for
+example to read an older export format, it can be published from its tag
+under `/X.Y.Z/`.

@@ -189,3 +189,24 @@ export function releaseFromFileName(name) {
   const m = /elsa_export_(\d{4}-\d{2}-\d{2})/.exec(name || "");
   return m ? "data-export-" + m[1] : null;
 }
+
+// The releases a page version reads, in words for the start page.
+export function releaseRangeText({ from, to }) {
+  if (from && to) return `from ${from} to ${to}`;
+  if (from) return `from ${from} or later`;
+  if (to) return `up to ${to}`;
+  return "from any release";
+}
+
+// Why a file from this release can't be read, or null when it can (or
+// when the file name doesn't say which release it is).
+export function releaseProblem(release, range) {
+  if (!release) return null;
+  if ((range.from && release < range.from) || (range.to && release > range.to)) {
+    return (
+      `this file is from ${release}, but this version of the page ` +
+      `reads exports ${releaseRangeText(range)}.`
+    );
+  }
+  return null;
+}
