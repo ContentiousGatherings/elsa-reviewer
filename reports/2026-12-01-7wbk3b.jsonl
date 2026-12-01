@@ -1,0 +1,19 @@
+{"v":1,"target":"authoritative_event","id":26937,"problem":"exclude","reason":"internal","authoritative_event_id":26937,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":20607,"problem":"exclude","comment":"inte PE","authoritative_event_id":20607,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":93785,"problem":"exclude","comment":"riksdagen","authoritative_event_id":93785,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":93787,"problem":"exclude","comment":"riksdagen","authoritative_event_id":93787,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":6302,"problem":"wrong_place","authoritative_event_id":6302,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":39788,"problem":"exclude","reason":"internal","authoritative_event_id":39788,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":38572,"problem":"exclude","comment":"inte PE","authoritative_event_id":38572,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":5406,"problem":"exclude","comment":"inte PE","authoritative_event_id":5406,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":44570,"problem":"exclude","comment":"inte PE","authoritative_event_id":44570,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":79157,"problem":"exclude","comment":"riksdagen","authoritative_event_id":79157,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":44543,"problem":"exclude","reason":"internal","authoritative_event_id":44543,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":38658,"problem":"exclude","comment":"inte PE","authoritative_event_id":38658,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":89122,"problem":"exclude","reason":"internal","authoritative_event_id":89122,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":73672,"problem":"exclude","reason":"not_gathering","authoritative_event_id":73672,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":3164,"problem":"exclude","reason":"internal","authoritative_event_id":3164,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":14378,"problem":"exclude","comment":"inte PE","authoritative_event_id":14378,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":18977,"problem":"exclude","reason":"internal","authoritative_event_id":18977,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":6565,"problem":"wrong_place","authoritative_event_id":6565,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":34259,"problem":"duplicate","comment":"6565","authoritative_event_id":34259,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
