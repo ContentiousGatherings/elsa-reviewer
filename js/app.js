@@ -10,6 +10,7 @@ import {
   reportFileName,
   reportsFor,
 } from "./reports.js";
+import { VERSION } from "./version.js";
 
 const FFLATE = "https://cdn.jsdelivr.net/npm/fflate@0.8.2/esm/browser.js";
 const PAGE_SIZE = 50;
@@ -46,6 +47,8 @@ async function init() {
   $("releases-link").href = state.schema.releases_url;
   $("suggest").href =
     `https://github.com/${state.schema.repo}/issues/new?template=improvement.yml`;
+  $("version").textContent = "v" + VERSION;
+  $("version").href = `https://github.com/${state.schema.repo}/tree/v${VERSION}`;
   await loadBlocklist();
   updateBasket();
   wireStart();

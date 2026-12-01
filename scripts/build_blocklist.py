@@ -22,6 +22,7 @@ OPTIONAL = (
     "event_id",
     "release",
     "file",
+    "app_version",
 )
 
 
@@ -56,7 +57,7 @@ def check_record(record) -> list[str]:
             errors.append(f"{key} must be a positive whole number")
     if "reason" in record and record["reason"] not in SCHEMA["reasons"]:
         errors.append(f"unknown reason {record['reason']!r}")
-    for key in ("comment", "release", "file"):
+    for key in ("comment", "release", "file", "app_version"):
         if key in record and not isinstance(record[key], str):
             errors.append(f"{key} must be text")
     if len(record.get("comment") or "") > SCHEMA["comment_max"]:

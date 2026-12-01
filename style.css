@@ -74,6 +74,7 @@ label.check input { width: auto; margin-top: .3rem; }
   padding: .7rem 1rem; background: var(--panel); border-bottom: 1px solid var(--line);
 }
 main { padding: 1rem; }
+.footer { padding: .5rem 1rem 1rem; font-size: .85rem; text-align: right; }
 
 .start { max-width: 46rem; margin: 2rem auto; }
 .steps li { margin-bottom: .6rem; }
