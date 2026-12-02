@@ -1,0 +1,18 @@
+{"v":1,"target":"authoritative_event","id":554,"problem":"wrong_date","comment":"1800 01 01 helt fel. \nDessutom verkar det vara ett brev och inget möte som omtalas","authoritative_event_id":554,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":89356,"problem":"wrong_date","authoritative_event_id":89356,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21065,"problem":"wrong_date","authoritative_event_id":21065,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":90096,"problem":"wrong_date","authoritative_event_id":90096,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":20609,"problem":"wrong_date","authoritative_event_id":20609,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21930,"problem":"wrong_date","authoritative_event_id":21930,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21958,"problem":"wrong_date","authoritative_event_id":21958,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21765,"problem":"wrong_date","authoritative_event_id":21765,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21813,"problem":"duplicate","comment":"se 21765","authoritative_event_id":21813,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":43563,"problem":"wrong_date","authoritative_event_id":43563,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":20892,"problem":"wrong_date","authoritative_event_id":20892,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21963,"problem":"wrong_date","authoritative_event_id":21963,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21964,"problem":"wrong_date","authoritative_event_id":21964,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21965,"problem":"wrong_type","comment":"Jag tror detta är ett mer internt väljande valmöte än ett DOM","authoritative_event_id":21965,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":20611,"problem":"wrong_type","comment":"Valmöte","authoritative_event_id":20611,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":20669,"problem":"wrong_date","authoritative_event_id":20669,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21819,"problem":"wrong_date","authoritative_event_id":21819,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
+{"v":1,"target":"authoritative_event","id":21967,"problem":"wrong_date","authoritative_event_id":21967,"release":"data-export-2026-11-11","file":"elsa_export_2026-11-11_1880s_prerelease.tsv"}
