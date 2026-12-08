@@ -82,6 +82,12 @@ export class EventStore {
         throw new Error("This is not an elsa export file (no " + name + ").");
       }
     }
+    // The one-row-per-gathering format (elsa#166) would be misread silently.
+    if ("actor_mention_id" in this.col) {
+      throw new Error(
+        "this file uses a newer export format than this version of the page can read.",
+      );
+    }
     this.byKey = new Map();
     this.rows = 0;
   }
