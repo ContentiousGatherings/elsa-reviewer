@@ -71,9 +71,16 @@ export class TsvParser {
 const int = (v) => (v === "" ? null : Math.trunc(Number(v)));
 const num = (v) => (v === "" ? null : Number(v));
 
-// Groups export rows (gathering x newspaper report x actor) into
-// gatherings, each with its reports and each report with its actors.
-// Reports that never became a gathering (internal-meetings) stand alone.
+// The values of one cell: one per report (" | "), or one per actor
+// mention inside a report's part ("; "). The exporter writes | and ; in
+// the text as commas, and an empty value keeps its place.
+const perReport = (v, n) => (n === 1 ? [v] : v.split(" | "));
+const perMention = (v) => (v === "" ? [] : v.split("; "));
+
+// Reads export rows (one gathering each, elsa's "gatherings" layout)
+// into gatherings, each with its newspaper reports and each report with
+// its actor mentions. Reports that never became a gathering
+// (internal-meetings) have a row of their own and stand alone.
 export class EventStore {
   constructor(header) {
     this.col = Object.fromEntries(header.map((name, i) => [name, i]));
@@ -82,10 +89,11 @@ export class EventStore {
         throw new Error("This is not an elsa export file (no " + name + ").");
       }
     }
-    // The one-row-per-gathering format (elsa#166) would be misread silently.
-    if ("actor_mention_id" in this.col) {
+    // The older one-row-per-actor format would be misread silently.
+    if (!("actor_mention_id" in this.col)) {
       throw new Error(
-        "this file uses a newer export format than this version of the page can read.",
+        "this file uses an older export format (releases up to " +
+          "data-export-2026-11-11) than this version of the page can read.",
       );
     }
     this.byKey = new Map();
@@ -101,8 +109,8 @@ export class EventStore {
     const g = (name) => this.get(row, name);
     this.rows++;
     const aeId = int(g("authoritative_event_id"));
-    const eventId = int(g("event_id"));
-    const key = aeId !== null ? "g" + aeId : "r" + eventId;
+    const eventIds = g("event_id").split(" | ").map(int);
+    const key = aeId !== null ? "g" + aeId : "r" + eventIds[0];
     let ev = this.byKey.get(key);
     if (!ev) {
       ev = {
@@ -115,60 +123,79 @@ export class EventStore {
         country: g("authoritative_country"),
         lat: num(g("authoritative_latitude")),
         lon: num(g("authoritative_longitude")),
+        actors: [],
         reports: new Map(),
       };
       this.byKey.set(key, ev);
     }
-    let rep = ev.reports.get(eventId);
-    if (!rep) {
-      rep = {
-        eventId,
-        articleId: g("article_id"),
-        articleDate: g("article_date").slice(0, 10),
-        journal: g("article_journal"),
-        excerpt: g("event_excerpt"),
-        reasoning: g("event_reasoning"),
-        type: g("type"),
-        typeExcerpt: g("type_excerpt"),
-        time: g("time"),
-        timeExcerpt: g("time_excerpt"),
-        timeNormalized: g("time_normalized").slice(0, 10),
-        location: g("location"),
-        locationExcerpt: g("location_excerpt"),
-        locationCountry: g("location_country"),
-        actors: [],
-      };
-      ev.reports.set(eventId, rep);
-    }
-    const actorId = int(g("actor_id"));
-    if (actorId !== null) {
-      const authId = int(g("authoritative_actor_id"));
-      if (!rep.actors.some((a) => a.id === actorId && a.authId === authId)) {
-        rep.actors.push({
-          id: actorId,
-          name: g("actor"),
-          authName: g("authoritative_actor"),
-          authId,
-          excerpt: g("actor_excerpt"),
-        });
+
+    const names = perMention(g("authoritative_actor"));
+    const ids = perMention(g("authoritative_actor_id"));
+    const kinds = perMention(g("authoritative_actor_kind"));
+    names.forEach((name, i) => {
+      const id = int(ids[i] ?? "");
+      if (!ev.actors.some((a) => a.id === id && a.name === name)) {
+        ev.actors.push({ id, name, kind: kinds[i] ?? "" });
       }
-    }
+    });
+
+    const n = eventIds.length;
+    const cols = {};
+    const part = (name, i) => {
+      cols[name] ??= perReport(g(name), n);
+      return cols[name][i] ?? "";
+    };
+    eventIds.forEach((eventId, i) => {
+      if (ev.reports.has(eventId)) return;
+      const p = (name) => part(name, i);
+      const mentionIds = perMention(p("actor_mention_id"));
+      const mentionNames = perMention(p("actor"));
+      const mentionKinds = perMention(p("actor_kind"));
+      const mentionExcerpts = perMention(p("actor_excerpt"));
+      ev.reports.set(eventId, {
+        eventId,
+        articleId: p("article_id"),
+        articleDate: p("article_date").slice(0, 10),
+        journal: p("article_journal"),
+        excerpt: p("event_excerpt"),
+        reasoning: p("event_reasoning"),
+        type: p("type"),
+        typeNormalized: p("type_normalized"),
+        typeExcerpt: p("type_excerpt"),
+        time: p("time"),
+        timeExcerpt: p("time_excerpt"),
+        timeNormalized: p("time_normalized").slice(0, 10),
+        location: p("location"),
+        locationTown: p("location_town"),
+        locationVenue: p("location_venue"),
+        locationExcerpt: p("location_excerpt"),
+        locationCountry: p("location_country_normalized") || p("location_country"),
+        actors: mentionIds.map((id, j) => ({
+          id: int(id),
+          name: mentionNames[j] ?? "",
+          kind: mentionKinds[j] ?? "",
+          excerpt: mentionExcerpts[j] ?? "",
+        })),
+      });
+    });
   }
 
   // Plain arrays, sorted by date, with the fields the filters use.
   finish() {
     const events = [];
     for (const ev of this.byKey.values()) {
-      const reports = [...ev.reports.values()];
+      const reports = [...ev.reports.values()].sort((a, b) => a.eventId - b.eventId);
       const date =
         ev.dateStart || reports.find((r) => r.timeNormalized)?.timeNormalized;
-      const types = [...new Set(reports.map((r) => r.type).filter(Boolean))];
+      const types = [
+        ...new Set(reports.map((r) => r.typeNormalized || r.type).filter(Boolean)),
+      ];
       const journals = [
         ...new Set(reports.map((r) => r.journal).filter(Boolean)),
       ];
-      const actors = new Set();
+      const actors = new Set(ev.actors.map((a) => a.name));
       for (const r of reports) {
-        for (const a of r.actors) actors.add(a.authName || a.name);
+        for (const a of r.actors) actors.add(a.name);
       }
       const place = ev.place || reports.find((r) => r.location)?.location || "";
       events.push({
