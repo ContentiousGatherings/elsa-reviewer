@@ -376,9 +376,7 @@ function renderDetail() {
         ? `<ul class="actors">${r.actors
             .map(
               (a) => `<li><span>${esc(a.name)}${
-                a.authName && a.authName !== a.name
-                  ? ` <span class="muted">(${esc(a.authName)})</span>`
-                  : ""
+                a.kind ? ` <span class="muted">(${esc(a.kind)})</span>` : ""
               }</span> ${reportButton("Report", "actor", a.id, {
                 ae: ev.aeId ?? "",
                 event: r.eventId,
@@ -392,7 +390,7 @@ function renderDetail() {
         ${flags("event", r.eventId)}
         <div class="excerpt">${esc(r.excerpt)}</div>
         <dl class="facts">
-          ${readBy("Type", r.type, r.typeExcerpt)}
+          ${readBy("Type", [r.type, r.typeNormalized && r.typeNormalized !== r.type && `(${r.typeNormalized})`].filter(Boolean).join(" "), r.typeExcerpt)}
           ${readBy("When", [r.time, r.timeNormalized && `(${r.timeNormalized})`].filter(Boolean).join(" "), r.timeExcerpt)}
           ${readBy("Where", [r.location, r.locationCountry && `(${r.locationCountry})`].filter(Boolean).join(" "), r.locationExcerpt)}
         </dl>
@@ -411,6 +409,7 @@ function renderDetail() {
       ${readBy("County", ev.county)}
       ${readBy("Country", ev.country)}
       ${readBy("Type", ev.types.join(", "))}
+      ${readBy("Actors", ev.actors.map((a) => (a.kind ? `${a.name} (${a.kind})` : a.name)).join("; "))}
       <dt>Gathering</dt><dd>${ev.aeId ? `no. ${ev.aeId}` : "—"}${map}</dd>
     </dl>
     ${head}
