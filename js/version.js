@@ -5,4 +5,4 @@ export const VERSION = "0.1.1";
 // The elsa export releases this version can read, oldest and newest
 // (null = no limit). Set "to" when a later release changes the format;
 // the version that reads the new format sets "from".
-export const RELEASES = { from: null, to: null };
+export const RELEASES = { from: null, to: "data-export-2026-11-11" };
