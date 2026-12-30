@@ -90,6 +90,14 @@ test("a file without the id columns is refused", () => {
   assert.throws(() => new EventStore(["a", "b"]), /not an elsa export/);
 });
 
+test("a file in the one-row-per-gathering format is refused", () => {
+  assert.throws(
+    () =>
+      new EventStore(["authoritative_event_id", "event_id", "actor_mention_id"]),
+    /newer export format/,
+  );
+});
+
 test("release tag from the file name", () => {
   assert.equal(
     releaseFromFileName("elsa_export_2026-11-11_w_prerelease.tsv.zip"),
