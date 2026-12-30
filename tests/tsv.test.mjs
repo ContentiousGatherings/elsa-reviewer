@@ -46,10 +46,13 @@ const HEADER = [
   "event_id",
   "event_excerpt",
   "type",
+  "type_normalized",
   "actor",
-  "actor_id",
+  "actor_mention_id",
+  "actor_kind",
   "authoritative_actor",
   "authoritative_actor_id",
+  "authoritative_actor_kind",
 ];
 
 function store(rows) {
@@ -58,43 +61,62 @@ function store(rows) {
   return s.finish();
 }
 
-test("rows group into gatherings, reports and distinct actors", () => {
+test("a row is a gathering, split into reports and their actor mentions", () => {
   const events = store([
-    ["7", "1890-05-01", "Malmö", "Arbetet", "70", "text a", "möte", "Folket", "1", "folket", "9"],
-    ["7", "1890-05-01", "Malmö", "Arbetet", "70", "text a", "möte", "Folket", "1", "folket", "9"],
-    ["7", "1890-05-01", "Malmö", "Arbetet", "70", "text a", "möte", "Talare", "2", "", ""],
-    ["7", "1890-05-01", "Malmö", "DN", "71", "text b", "möte", "", "", "", ""],
-    ["", "", "", "GHT", "80", "internal", "möte", "", "", "", ""],
-    ["5", "1880-01-02", "Lund", "DN", "50", "c", "folkmöte", "", "", "", ""],
+    [
+      "7", "1890-05-01", "Malmö", "Arbetet | DN", "70 | 71", "text a | text b",
+      "demonstrationsmöte | möte", "demonstration | möte",
+      "Folket; Talare | ", "1; 2 | ", "group; person | ",
+      "folket; Talare", "9; 10", "group; person",
+    ],
+    ["", "", "", "GHT", "80", "internal", "möte", "möte", "", "", "", "", "", ""],
+    ["5", "1880-01-02", "Lund", "DN", "50", "c", "folkmöte", "", "Arbetare", "3", "group", "", "", ""],
   ]);
   assert.deepEqual(
     events.map((e) => e.key),
     ["g5", "g7", "r80"],
   );
   const g7 = events[1];
-  assert.equal(g7.reports.length, 2);
   assert.deepEqual(
-    g7.reports[0].actors.map((a) => [a.id, a.authId]),
+    g7.reports.map((r) => [r.eventId, r.journal, r.excerpt, r.type]),
     [
-      [1, 9],
-      [2, null],
+      [70, "Arbetet", "text a", "demonstrationsmöte"],
+      [71, "DN", "text b", "möte"],
     ],
   );
+  assert.deepEqual(
+    g7.reports[0].actors.map((a) => [a.id, a.name, a.kind]),
+    [
+      [1, "Folket", "group"],
+      [2, "Talare", "person"],
+    ],
+  );
+  assert.deepEqual(g7.reports[1].actors, []);
+  assert.deepEqual(
+    g7.actors.map((a) => [a.id, a.name, a.kind]),
+    [
+      [9, "folket", "group"],
+      [10, "Talare", "person"],
+    ],
+  );
+  assert.deepEqual(g7.types, ["demonstration", "möte"]);
   assert.deepEqual(g7.journals, ["Arbetet", "DN"]);
   assert.equal(g7.year, 1890);
   assert.ok(g7.haystack.includes("malmö"));
+  assert.ok(g7.haystack.includes("talare"));
   assert.equal(events[2].aeId, null);
+  assert.deepEqual(events[0].types, ["folkmöte"]);
+  assert.equal(events[0].reports[0].actors[0].id, 3);
 });
 
 test("a file without the id columns is refused", () => {
   assert.throws(() => new EventStore(["a", "b"]), /not an elsa export/);
 });
 
-test("a file in the one-row-per-gathering format is refused", () => {
+test("a file in the older one-row-per-actor format is refused", () => {
   assert.throws(
-    () =>
-      new EventStore(["authoritative_event_id", "event_id", "actor_mention_id"]),
-    /newer export format/,
+    () => new EventStore(["authoritative_event_id", "event_id", "actor_id"]),
+    /older export format/,
   );
 });
 
